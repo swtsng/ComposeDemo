@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,8 +40,7 @@ class MainActivity : ComponentActivity() {
                         Scaffold(
                             modifier = Modifier.fillMaxSize()
                         ) { innerPadding ->
-                            Greeting(
-                                name = "Compose",
+                            DemoScreen(
                                 modifier = Modifier.padding(innerPadding)
                             )
                         }
@@ -70,14 +70,11 @@ fun DemoText(message: String, fontSize: Float) {
 }
 
 
-@Preview
+@Preview(showSystemUi = true)
 @Composable
 fun DemoTextPreview() {
     ComposeDemoTheme {
-        DemoText(
-            message = "Welcome to Android",
-            fontSize = 12f
-        )
+        DemoScreen()
     }
 }
 
