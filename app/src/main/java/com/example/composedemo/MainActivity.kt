@@ -19,12 +19,19 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ComposeDemoTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Compose",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                setContent {
+                    ComposeDemoTheme {
+                        Scaffold(
+                            modifier = Modifier.fillMaxSize()
+                        ) { innerPadding ->
+                            Greeting(
+                                name = "Compose",
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+                    }
                 }
+
             }
         }
     }
@@ -38,10 +45,4 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     )
 }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    ComposeDemoTheme {
-        Greeting("Compose")
-    }
-}
+
